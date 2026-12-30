@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.0.2] - 2026-12-30
+## [1.0.3] - 2026-12-30
+
+- A check whose answer is not our API's own counts as one that may have been charged.
+
+## [1.0.2] - 2026-12-26
 
 - A check without an answer, or with one that cannot be read, has `can_retry` false: it may have used a credit.
 

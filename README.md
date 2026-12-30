@@ -21,7 +21,7 @@ Guide: https://email-validation.org/docs/guides/convex/
 1. Install it from this repository. npm adds its one dependency, our JavaScript client library:
 
    ```bash
-   npm install "git+https://github.com/email-validation-dev/email-validation-convex.git#v1.0.2"
+   npm install "git+https://github.com/email-validation-dev/email-validation-convex.git#v1.0.3"
    ```
 
 2. Create a key on the [API keys page](https://email-validation.org/app/api-keys/) with the permission **Validate
@@ -141,10 +141,11 @@ The options of the class:
 - **A catch-all and a full mailbox** are deleted after a day: `get` gives `null` then, and a check costs a credit again.
   `unknown` is free, and the next check asks again.
 - **Callers at the same time** share one request.
-- **A request without an answer** (a timeout, a lost connection, a server error) may have been paid. It is reported
+- **A request without an answer of ours** (a timeout, a lost connection, a server error, a `429` or `503` from
+  anything in between) may have been paid. It is reported
   with `may_have_used_credit: true` and sent again only with `again: true`.
 - **A function that Convex stops halfway** is given up after 90 seconds, with the code `no_answer`.
-- **A rate limit or a busy service** costs nothing. A check in the background waits as long as the API says, for up to
+- **Our rate limit or busy service** costs nothing. A check in the background waits as long as the API says, for up to
   an hour; `check` says `rate_limited` or `service_unavailable` at once.
 - **A refused key, an empty account or the key's daily cap** stops all checks for a minute; those that were due end
   with that code, unpaid. Start the list again once it is solved: only what is missing is sent.

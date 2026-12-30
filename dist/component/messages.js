@@ -22,7 +22,7 @@ const CAN_RETRY = new Set(['internal_error', 'rate_limited', 'service_unavailabl
 const NO_ANSWER = new Set(['timeout', 'connection_error', 'unexpected_response', 'no_answer']);
 export function checkError(code, from = {}) {
     const status = from.status ?? null;
-    // a 503 is never charged; another 5xx can come from between us and the service, after the check
+    // our own 503 is never charged (ask.ts names one that is not ours `unexpected_response`); another 5xx can come from between us and the service, after the check
     const maybePaid = NO_ANSWER.has(code) || (status !== null && status >= 500 && status !== 503);
     return {
         code,

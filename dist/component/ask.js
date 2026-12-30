@@ -58,13 +58,18 @@ function sharesKey(text, key) {
             return true;
     return false;
 }
+/** Our API's codes for a 429 or a 503: no check ran. */
+const BUSY = ['rate_limited', 'abuse_throttled', 'key_daily_cap', 'service_unavailable', 'upstream_capacity'];
 function errorOf(error, key) {
     if (!(error instanceof EmailValidationError))
         return checkError('connection_error');
     const code = /^[a-z][a-z0-9_]{0,63}$/.test(error.code) && !sharesKey(error.code, key) ? error.code : '';
-    return checkError(code || 'unexpected_response', {
+    const id = requestId(error.requestId, key);
+    // a 429 or 503 is our API's own only with one of these codes and our request id: else the check may have been paid
+    const ours = (id !== null && BUSY.includes(code)) || (error.status !== 429 && error.status !== 503);
+    return checkError((ours && code) || 'unexpected_response', {
         status: error.status || null,
-        requestId: requestId(error.requestId, key),
+        requestId: id,
         retryAfter: error.retryAfterS,
     });
 }
