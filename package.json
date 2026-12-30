@@ -1,0 +1,54 @@
+{
+  "name": "@email-validation/convex",
+  "version": "1.0.2",
+  "description": "A Convex component that checks email addresses with the email-validation.org API and keeps the answers.",
+  "keywords": [
+    "convex",
+    "component",
+    "email",
+    "email-validation",
+    "email-verification"
+  ],
+  "homepage": "https://email-validation.org/",
+  "author": "Email Validation LLC <support@email-validation.org>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/email-validation-dev/email-validation-convex.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./convex.config": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./convex.config.js": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./_generated/component.js": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./test": "./src/test.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/component",
+    "src/test.ts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "convex": "^1.39.1"
+  },
+  "dependencies": {
+    "@email-validation/sdk": "^1.1.0"
+  }
+}
