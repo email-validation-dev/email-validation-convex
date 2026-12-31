@@ -1,6 +1,6 @@
 {
   "name": "@email-validation/convex",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "A Convex component that checks email addresses with the email-validation.org API and keeps the answers.",
   "keywords": [
     "convex",
@@ -49,6 +49,6 @@
     "convex": "^1.39.1"
   },
   "dependencies": {
-    "@email-validation/sdk": "^1.1.0"
+    "@email-validation/sdk": "^1.3.1"
   }
 }

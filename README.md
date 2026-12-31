@@ -18,10 +18,14 @@ Guide: https://email-validation.org/docs/guides/convex/
 
 ## Install
 
+Version 1.0.4 is a security release. **If you have a version before 1.0.4, replace it now.** A downloaded file does not
+update by itself: download the new one and install it as in step 1. `npm ls @email-validation/convex` shows the version
+you have.
+
 1. Install it from this repository. npm adds its one dependency, our JavaScript client library:
 
    ```bash
-   npm install "git+https://github.com/email-validation-dev/email-validation-convex.git#v1.0.3"
+   npm install "git+https://github.com/email-validation-dev/email-validation-convex.git#v1.0.4"
    ```
 
 2. Create a key on the [API keys page](https://email-validation.org/app/api-keys/) with the permission **Validate

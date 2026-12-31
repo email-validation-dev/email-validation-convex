@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.4] - 2026-12-31
+
+- Security fixes. Please update to 1.0.4.
+
 ## [1.0.3] - 2026-12-30
 
 - A check whose answer is not our API's own counts as one that may have been charged.
